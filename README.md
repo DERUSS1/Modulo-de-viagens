@@ -50,3 +50,37 @@ Pelo terminal (na pasta do projeto):
   mvn spring-boot:run
 
 Ao executar o backend, ir no arquivo frontend e ir na pasta cadastro e se cadastrar para poder fazer o login.
+
+## Ajustes e Justificativas no Banco de Dados
+Estratégia do DDL: O parâmetro spring.jpa.hibernate.ddl-auto foi configurado como none para garantir que a estrutura física criada manualmente no MySQL seja respeitada rigidamente pelo Hibernate, evitando alterações automáticas indesejadas nas tabelas de relacionamento (veiculo_id).
+
+## Script de Criação / Ajuste do Banco:
+
+CREATE DATABASE IF NOT EXISTS modulo_de_viagens;
+USE modulo_de_viagens;
+
+CREATE TABLE veiculos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    modelo VARCHAR(255) NOT NULL,
+    placa VARCHAR(20) NOT NULL,
+    ano INT NOT NULL,
+    tipo VARCHAR(50) NOT NULL -- 'LEVE' ou 'PESADO'
+);
+CREATE TABLE viagens (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    veiculo_id BIGINT,
+    km_percorrido DOUBLE NOT NULL,
+    data_viagem DATE NOT NULL,
+    FOREIGN KEY (veiculo_id) REFERENCES veiculos(id)
+);
+
+CREATE TABLE manutencoes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    veiculo_id BIGINT,
+    tipo_servico VARCHAR(255) NOT NULL,
+    data_inicio DATE NOT NULL,
+    data_finalizacao DATE,
+    custo_estimado DOUBLE NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    FOREIGN KEY (veiculo_id) REFERENCES veiculos(id)
+);
