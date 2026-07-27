@@ -21,7 +21,6 @@ public class manutencao {
     private Double custoEstimado;
     private String status;
 
-    // Getters e Setters
     public Long getId() { 
     	return id; 
     }
