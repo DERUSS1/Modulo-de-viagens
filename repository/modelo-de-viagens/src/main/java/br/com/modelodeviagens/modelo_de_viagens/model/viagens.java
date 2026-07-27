@@ -21,7 +21,6 @@ public class viagens {
     private String destino;
     private Double kmPercorrida;
 
-    // Getters e Setters
     public Long getId() {
     	return id; 
     }
